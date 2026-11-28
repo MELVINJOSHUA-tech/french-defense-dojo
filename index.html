@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0a08">
+  <title>French Defense Dojo</title>
+  <link rel="stylesheet" href="/src/styles/global.css">
+  <link rel="stylesheet" href="/src/styles/responsive.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <button class="brand" id="brandButton" aria-label="Return to overview">
+      <span class="brand-mark">防</span>
+      <span><strong>FRENCH DEFENSE</strong><small>FRENCH DEFENCE</small></span>
+    </button>
+    <nav class="topnav" aria-label="Primary navigation">
+      <button class="nav-link active" data-view="library">Dojo Library</button>
+      <button class="nav-link" data-view="study">Study Hall</button>
+      <button class="nav-link" data-view="progress">Progress</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">黒い城の開局道場</p>
+        <h1>Master the <em>French Defense</em></h1>
+        <p class="hero-text">Enter forty-two carefully curated study systems. Learn the pawn breaks, structural plans, and tactical thresholds that define Black's classical answer to 1.e4.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="beginStudy">Begin Training <span>→</span></button>
+          <button class="text-button" id="openLibrary">Browse 42 Variations</button>
+        </div>
+      </div>
+      <div class="hero-seal" aria-hidden="true">
+        <span>FR</span>
+        <small>防衛</small>
+      </div>
+    </section>
+
+    <section class="library-section" id="library">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">変化図録</p>
+          <h2>Opening Library</h2>
+        </div>
+        <div class="library-tools">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search name or ECO">
+          </label>
+          <select id="difficultyFilter" aria-label="Filter by difficulty">
+            <option value="all">All levels</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+      </div>
+      <div class="family-tabs" id="familyTabs" role="tablist"></div>
+      <div class="variation-grid" id="variationGrid"></div>
+    </section>
+
+    <section class="study-layout hidden" id="studyLayout">
+      <aside class="study-sidebar">
+        <button class="back-button" id="backToLibrary">← Library</button>
+        <p class="eyebrow" id="studyFamily">Advance</p>
+        <h2 id="studyName">Variation name</h2>
+        <div class="study-meta">
+          <span id="studyEco">C02</span>
+          <span id="studyDifficulty">Intermediate</span>
+        </div>
+        <div class="move-list" id="moveList"></div>
+      </aside>
+
+      <div class="board-column">
+        <div class="board-toolbar">
+          <span id="positionLabel">Starting position</span>
+          <button class="icon-button" id="flipButton" title="Flip board">⇄</button>
+        </div>
+        <div class="board-shell">
+          <div class="board" id="chessboard" role="grid" aria-label="Interactive chessboard"></div>
+        </div>
+        <div class="navigation-bar">
+          <button id="resetButton" class="nav-control">Reset</button>
+          <button id="prevButton" class="nav-control">← Prev</button>
+          <button id="nextButton" class="nav-control primary">Next →</button>
+        </div>
+      </div>
+
+      <aside class="coach-panel">
+        <div class="coach-tabs">
+          <button class="coach-tab active" data-tab="coach">Coach</button>
+          <button class="coach-tab" data-tab="plans">Plans</button>
+          <button class="coach-tab" data-tab="fen">FEN / PGN</button>
+        </div>
+        <div id="coachContent"></div>
+        <div class="alternative-list" id="alternativeList"></div>
+        <button class="mark-button" id="markStudied">Mark as studied</button>
+      </aside>
+    </section>
+
+    <section class="progress-section hidden" id="progressSection">
+      <div class="section-heading"><div><p class="eyebrow">修練記録</p><h2>Study Progress</h2></div></div>
+      <div class="progress-summary" id="progressSummary"></div>
+      <div class="progress-grid" id="progressGrid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
