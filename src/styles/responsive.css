@@ -1,0 +1,38 @@
+@media (max-width:1100px) {
+  .study-layout { grid-template-columns:210px minmax(420px,640px); }
+  .coach-panel { grid-column:1/-1; width:min(850px,100%); justify-self:center; min-height:0; }
+  #coachContent { max-height:none; }
+  .family-tabs { grid-template-columns:repeat(4,1fr); }
+  .family-tab { border-bottom:1px solid var(--line); }
+  .variation-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:760px) {
+  .topbar { height:auto; min-height:68px; padding:8px 16px; }
+  .brand small { display:none; }
+  .brand strong { font-size:14px; }
+  .brand-mark { width:34px; height:34px; font-size:17px; }
+  .topnav { position:absolute; left:0; right:0; top:68px; height:44px; border-bottom:1px solid var(--line); background:#090908; }
+  .nav-link { flex:1; padding:0 5px; }
+  .hero { min-height:390px; padding:75px 20px 45px; }
+  .hero h1 { font-size:48px; }
+  .hero-seal { display:none; }
+  .hero-actions { align-items:flex-start; flex-direction:column; gap:8px; }
+  .library-section,.progress-section { padding:55px 16px 60px; }
+  .section-heading { align-items:flex-start; flex-direction:column; gap:18px; }
+  .library-tools { width:100%; }
+  .search-box { flex:1; width:auto; }
+  .family-tabs { display:flex; overflow-x:auto; }
+  .family-tab { min-width:145px; }
+  .variation-grid { grid-template-columns:1fr; }
+  .variation-card { min-height:205px; }
+  .study-layout { display:flex; flex-direction:column; padding:18px 10px 60px; }
+  .study-sidebar { order:1; }
+  .move-list { max-height:170px; }
+  .board-column { order:2; }
+  .coach-panel { order:3; }
+  .board-shell { width:100%; padding:5px; }
+  .chess-piece { font-size:clamp(30px,10vw,48px); }
+  .navigation-bar { position:sticky; bottom:8px; z-index:10; padding:5px; background:rgba(8,8,7,.9); border:1px solid var(--line); }
+  .nav-control { flex:1; min-width:0; }
+  .progress-grid { grid-template-columns:repeat(2,1fr); }
+}

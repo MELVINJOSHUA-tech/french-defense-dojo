@@ -1,0 +1,13 @@
+{
+  "name": "the-french-defense-dojo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/static-server.cjs",
+    "validate": "node scripts/validate-lines.js"
+  },
+  "dependencies": {
+    "chess.js": "^1.2.0"
+  }
+}
