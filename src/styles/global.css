@@ -79,21 +79,26 @@ button { cursor:pointer; }
 .board-column { min-width:0; }
 .board-toolbar { height:44px; display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:11px; }
 .icon-button { width:36px; height:32px; border:1px solid var(--line); background:#11100d; color:var(--gold); }
-.board-shell { width:min(70vh,690px); max-width:100%; margin:auto; aspect-ratio:1; padding:10px; background:linear-gradient(145deg,#18140f,#070706); border:1px solid #3a301f; box-shadow:0 20px 70px rgba(0,0,0,.55),inset 0 0 30px rgba(197,164,103,.04); }
-.board { width:100%; height:100%; display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr); border:1px solid #3a301f; }
-.square { position:relative; display:grid; place-items:center; border:0; padding:0; min-width:0; aspect-ratio:1; }
-.square.light { background:linear-gradient(135deg,#8b7450,#72593b); }
-.square.dark { background:linear-gradient(135deg,#27221a,#171713); }
+.board-shell { width:min(76vh,690px); max-width:100%; margin:auto; aspect-ratio:1; padding:10px; background:linear-gradient(145deg,#211b12,#090807); border:1px solid #6c5634; box-shadow:0 22px 70px rgba(0,0,0,.62),inset 0 0 30px rgba(197,164,103,.08); }
+.board { width:100%; height:100%; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(8,minmax(0,1fr)); border:1px solid #342b1e; container-type:inline-size; }
+.square { position:relative; display:grid; place-items:center; width:100%; height:100%; min-width:0; min-height:0; overflow:hidden; appearance:none; border:0; border-radius:0; padding:0; }
+.square:not(.in-check):hover { filter:brightness(1.12); }
+.square:focus-visible { z-index:4; outline:2px solid #f5dc9c; outline-offset:-3px; }
+.square.light { background:linear-gradient(145deg,#b79a6b,#9d8053); }
+.square.dark { background:linear-gradient(145deg,#39342b,#29251e); }
 .square.light::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,.08),transparent); }
-.square.selected { box-shadow:inset 0 0 0 4px rgba(226,189,105,.8); }
-.square.last-move { background-image:radial-gradient(circle,rgba(197,164,103,.42),transparent 68%); }
+.square.selected { z-index:1; box-shadow:inset 0 0 0 3px rgba(255,219,137,.92); }
+.square.last-move { background-image:linear-gradient(rgba(226,185,101,.36),rgba(226,185,101,.36)); }
 .square.in-check { box-shadow:inset 0 0 18px 7px rgba(126,36,36,.95); }
-.square.legal::after { content:""; width:20%; height:20%; border-radius:50%; background:rgba(218,190,126,.65); box-shadow:0 0 12px rgba(218,190,126,.35); }
-.square.capture::after { content:""; position:absolute; inset:8%; border:3px solid rgba(218,190,126,.72); border-radius:50%; }
-.chess-piece { z-index:2; font-family:"Times New Roman",serif; font-size:clamp(34px,5.1vw,70px); line-height:1; filter:drop-shadow(0 5px 3px rgba(0,0,0,.55)); user-select:none; }
-.white-piece { color:#eadcb8; text-shadow:0 0 1px #5d4b31,0 0 8px rgba(232,208,158,.18); }
-.black-piece { color:#171511; text-shadow:0 0 1px #a78a55,0 0 8px rgba(197,164,103,.12); }
-.coordinate { position:absolute; z-index:3; color:#d1b478; font-size:8px; opacity:.8; }
+.square.legal::after { z-index:1; content:""; width:23%; height:23%; border-radius:50%; background:rgba(245,218,156,.78); box-shadow:0 0 12px rgba(245,218,156,.42); }
+.square.capture::after { z-index:1; content:""; position:absolute; inset:7%; border:3px solid rgba(245,218,156,.9); border-radius:50%; }
+.chess-piece { z-index:2; display:grid; place-items:center; width:100%; height:100%; font-family:"Times New Roman",serif; font-size:clamp(24px,11cqw,64px); line-height:1; filter:drop-shadow(0 3px 2px rgba(0,0,0,.58)); user-select:none; pointer-events:none; }
+.white-piece { color:#fff0cc; -webkit-text-stroke:.45px #55452d; text-shadow:0 1px 2px #332719,0 0 8px rgba(255,236,190,.25); }
+.black-piece { color:#342719; -webkit-text-stroke:.55px #f0d9a8; text-shadow:0 1px 1px rgba(255,239,204,.5); }
+.square.dark .black-piece { color:#d5b675; -webkit-text-stroke:.55px #342415; text-shadow:0 2px 3px #1a130a,0 0 8px rgba(213,182,117,.25); }
+.coordinate { position:absolute; z-index:3; color:#d1b478; font-size:clamp(7px,1.35cqw,10px); opacity:.88; font-weight:600; }
+.square.light .coordinate { color:#3e3020; }
+.square.dark .coordinate { color:#d8bb7e; }
 .file-coordinate { right:3px; bottom:2px; }
 .rank-coordinate { left:3px; top:2px; }
 .navigation-bar { display:flex; justify-content:center; gap:8px; margin-top:12px; }
