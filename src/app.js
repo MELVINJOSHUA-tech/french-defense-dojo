@@ -1,4 +1,4 @@
-import { Chess } from "/node_modules/chess.js/dist/esm/chess.js";
+import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import { families } from "./data/families.js";
 import { variations } from "./data/variations.js";
 
@@ -148,7 +148,7 @@ function renderBoard() {
   const board = $("#chessboard");
   board.replaceChildren();
   const position = state.chess.board();
-  const ranks = state.flipped ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
+  const ranks = state.flipped ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
   const files = state.flipped ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
   const history = state.chess.history({ verbose:true });
   const last = history.at(-1);
@@ -157,7 +157,7 @@ function renderBoard() {
     const turn = state.chess.turn();
     for (const rank of ranks) for (const file of files) {
       const piece = position[rank][file];
-      if (piece && piece.color === turn && piece.type === "k") checkSquare = `${"abcdefgh"[file]}${rank + 1}`;
+      if (piece && piece.color === turn && piece.type === "k") checkSquare = `${"abcdefgh"[file]}${8 - rank}`;
     }
   }
   files.forEach((fileIndex) => {
@@ -165,7 +165,7 @@ function renderBoard() {
   });
   for (const rank of ranks) {
     for (const file of files) {
-      const squareName = `${"abcdefgh"[file]}${rank + 1}`;
+      const squareName = `${"abcdefgh"[file]}${8 - rank}`;
       const piece = position[rank][file];
       const square = el("button", `square ${(rank + file) % 2 ? "dark" : "light"}`);
       square.setAttribute("role", "gridcell");
@@ -178,11 +178,11 @@ function renderBoard() {
         const pieceNode = el("span", `chess-piece ${piece.color === "w" ? "white-piece" : "black-piece"}`, pieceGlyph[`${piece.color}${piece.type.toUpperCase()}`]);
         square.append(pieceNode);
       }
-      if (rank === 1 || (!state.flipped && rank === 0)) {
+      if (rank === (state.flipped ? 0 : 7)) {
         square.append(el("span", "coordinate file-coordinate", "abcdefgh"[file]));
       }
       if (file === (state.flipped ? 7 : 0)) {
-        square.append(el("span", "coordinate rank-coordinate", String(rank + 1)));
+        square.append(el("span", "coordinate rank-coordinate", String(8 - rank)));
       }
       square.addEventListener("click", () => handleSquare(squareName));
       board.append(square);
