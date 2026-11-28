@@ -31,7 +31,6 @@
   .board-column { order:2; }
   .coach-panel { order:3; }
   .board-shell { width:100%; padding:5px; }
-  .chess-piece { font-size:clamp(24px,11cqw,46px); }
   .navigation-bar { position:sticky; bottom:8px; z-index:10; padding:5px; background:rgba(8,8,7,.9); border:1px solid var(--line); }
   .nav-control { flex:1; min-width:0; }
   .progress-grid { grid-template-columns:repeat(2,1fr); }

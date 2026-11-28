@@ -1,6 +1,7 @@
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js";
 import { families } from "./data/families.js";
 import { variations } from "./data/variations.js";
+import { createPieceElement } from "./chess/pieces.js";
 
 const $ = (selector) => document.querySelector(selector);
 const el = (tag, className, text) => {
@@ -19,11 +20,6 @@ const state = {
   selected: null,
   legal: [],
   studied: new Set(JSON.parse(localStorage.getItem("french-dojo-studied") || "[]")),
-};
-
-const pieceGlyph = {
-  wK:"♔", wQ:"♕", wR:"♖", wB:"♗", wN:"♘", wP:"♙",
-  bK:"♚", bQ:"♛", bR:"♜", bB:"♝", bN:"♞", bP:"♟"
 };
 
 function resetToVariation(variation) {
@@ -175,8 +171,7 @@ function renderBoard() {
       if (checkSquare === squareName) square.classList.add("in-check");
       if (state.legal.includes(squareName)) square.classList.add(piece ? "capture" : "legal");
       if (piece) {
-        const pieceNode = el("span", `chess-piece ${piece.color === "w" ? "white-piece" : "black-piece"}`, pieceGlyph[`${piece.color}${piece.type.toUpperCase()}`]);
-        square.append(pieceNode);
+        square.append(createPieceElement(piece));
       }
       if (rank === (state.flipped ? 0 : 7)) {
         square.append(el("span", "coordinate file-coordinate", "abcdefgh"[file]));

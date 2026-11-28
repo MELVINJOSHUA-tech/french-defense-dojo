@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="piece-king" viewBox="0 0 100 100">
+    <path fill="currentColor" d="M18 87q0-5 7-7l10-2 6-14h18l7 14 9 2q7 2 7 7l-4 8H22z"/>
+    <path fill="currentColor" d="M37 62l4-16h18l5 16zm9-20V31h8v11h10v8H54v10h-8V50H36v-8z"/>
+    <path fill="currentColor" d="M31 79h38v3H31zm16-39h6v5h-6z" opacity=".58"/>
+  </symbol>
+  <symbol id="piece-queen" viewBox="0 0 100 100">
+    <path fill="currentColor" d="M18 87q0-5 7-7l10-2 6-13h18l6 13 10 2q7 2 7 7l-4 8H22z"/>
+    <path fill="currentColor" d="M33 62l-8-22 14 10 11-22 11 22 14-10-8 22z"/>
+    <circle cx="25" cy="36" r="5" fill="currentColor"/><circle cx="50" cy="24" r="5" fill="currentColor"/><circle cx="75" cy="36" r="5" fill="currentColor"/>
+    <path d="M31 79h38" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
+  </symbol>
+  <symbol id="piece-rook" viewBox="0 0 100 100">
+    <path fill="currentColor" d="M18 87q0-5 7-7l9-2 4-8h24l4 8 9 2q7 2 7 7l-4 8H22z"/>
+    <path fill="currentColor" d="M31 68V39h38v29l-5 8H36z"/>
+    <path fill="currentColor" d="M27 37V22h10v8h8v-8h10v8h8v-8h10v15z"/>
+    <path d="M39 44v20m11-20v20m11-20v20M31 79h38" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
+  </symbol>
+  <symbol id="piece-bishop" viewBox="0 0 100 100">
+    <path fill="currentColor" d="M18 87q0-5 7-7l10-2 6-11h18l6 11 10 2q7 2 7 7l-4 8H22z"/>
+    <path fill="currentColor" d="M35 64c2-9 7-15 10-19-7-5-7-14-2-20 4-5 11-7 16-3 6 5 5 13-1 19 5 6 9 13 10 23z"/>
+    <path d="M56 27L44 45m-10 34h32" fill="none" stroke="currentColor" stroke-width="3" opacity=".62"/>
+    <circle cx="52" cy="17" r="4" fill="currentColor"/>
+  </symbol>
+  <symbol id="piece-knight" viewBox="0 0 100 100">
+    <path fill="currentColor" d="M19 87q0-5 7-7l9-2 4-9c-7-7-11-17-8-27 2-8 9-14 17-18l-3-13 13 8 13-1-5 12c8 7 12 16 10 26-1 9-7 16-13 22l6 8 8 2q7 2 7 7l-4 8H22z"/>
+    <path fill="currentColor" d="M44 28l-3-11 9 7 8-1-4 8z" opacity=".75"/>
+    <path d="M32 44q13-7 34 0l-2 7q-17-5-31 1zm8 34h25" fill="none" stroke="currentColor" stroke-width="3" opacity=".74"/>
+    <circle cx="61" cy="34" r="2.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="piece-pawn" viewBox="0 0 100 100">
+    <path fill="currentColor" d="M20 87q0-5 7-7l12-3 3-9h16l3 9 12 3q7 2 7 7l-4 8H24z"/>
+    <path fill="currentColor" d="M36 64c2-7 7-12 11-16-5-3-8-8-8-14 0-9 7-16 15-16s15 7 15 16c0 6-3 11-8 14 5 4 9 9 11 16z"/>
+    <path d="M31 82h38" fill="none" stroke="currentColor" stroke-width="2" opacity=".56"/>
+  </symbol>
+</svg>
